@@ -39,14 +39,28 @@ Records are grouped by task, in this order: housing (records 1–50), retail (51
 
 - **Film:** the opening-weekend gross covers Friday to Sunday, including Thursday previews, in the United States, Canada, Puerto Rico and Guam.
 - **Baseball:** announced paid attendance can exceed the venue's standard capacity.
-- **Retail:** 100 products were collected. Only products priced above $10 are included, which leaves 50. No minimum value was applied to the other four tasks.
 
-## 2. Randomization
+## 2. Pilot items and randomization
 
-If a random sample of the items is needed, we will draw it separately within each task, stratified by the ground-truth value, using random seed 2026.
+### 2.1 Items excluded from the main experiments
+
+The items below were tested in pilot runs. They remain in `task_items.json`, but we exclude them from the main experiments. This removes 10 items per task and leaves 40 per task (200 in total).
+
+| Task | `id` of excluded pilot items |
+|---|---|
+| Housing | `30726084`, `216127034`, `30632135`, `460971358`, `94684663`, `216130579`, `2056053749`, `30632449`, `443917387`, `2094552657` |
+| Retail | `care_sunscreen`, `electronics_phone`, `baby_pump`, `cookware_flatware`, `clothing_tanktop`, `beverages_coffee`, `cookware_casserole`, `care_toiletpaper`, `pets_litterbox`, `baby_seat` |
+| Stock | `stock_025`, `stock_032`, `stock_006`, `stock_043`, `stock_002`, `stock_004`, `stock_042`, `stock_009`, `stock_035`, `stock_020` |
+| Film | `rule_breakers`, `superman`, `elemental`, `companion`, `transformers_rise_of_the_beasts`, `bonhoeffer_pastor_spy_assassin`, `send_help`, `wonka`, `it_ends_with_us`, `oppenheimer` |
+| Baseball | `716869`, `775320`, `823276`, `777865`, `746306`, `746652`, `718409`, `718561`, `744849`, `775316` |
+
+### 2.2 Randomization
+
+If a random sample of the items is needed, we will first remove the pilot items listed in Section 2.1. We will then draw the sample separately within each task, stratified by the ground-truth value, using random seed 2026.
 
 The procedure for each task is:
 
-1. Sort the 50 items by `ground_truth`, from lowest to highest. Ties are ordered by `id`.
-2. Divide the sorted items into 10 strata of 5 items each.
-3. Randomly draw the same number of items from each stratum, without replacement. The sample size per task is therefore a multiple of 10.
+1. Remove the 10 pilot items, which leaves 40 items.
+2. Sort the 40 items by `ground_truth`, from lowest to highest. Ties are ordered by `id`.
+3. Divide the sorted items into 10 strata of 4 items each.
+4. Randomly draw the same number of items from each stratum, without replacement. The sample size per task is therefore a multiple of 10.
